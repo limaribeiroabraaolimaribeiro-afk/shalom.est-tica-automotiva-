@@ -230,9 +230,10 @@ const price=s=>(s.from?'A partir de ':'')+money(s.price);
 const cats=[['Todos','grid'],['Lavagem','car'],['Proteção','shield'],['Higienização','spray'],['Polimento','polish']];
 const simplePhotoPaths=['81e4f22d507b3575386f46807e703c3c.jpg','51c29fd95a956697e27fae65ea0ee02d.jpg','de64ec25a7510c248938e1961e9050c3.jpg','5e9432412a7fb1a798c214081b4dd790.jpg'].map(name=>'assets/'+name);
 const originalPhoto=s=>photos[s.photo]||photos.car;
-let simplePhotosReady=false,completePhotosReady=false;
+let simplePhotosReady=false,completePhotosReady=false,detailedPhotosReady=false;
 const completePhotoPaths=['95f15aeba2379ea51941a0025adfcb84.jpg','d97a04f43d2dc9865635fcff153328b3.jpg','33bec14f9115e6ae3a400c6f6512533b.jpg','f54b057682bf1e8cd7b8643924d8f104.jpg'].map(name=>'assets/'+name);
-const customGallery=s=>s.id==='lavagem-simples'&&simplePhotosReady?simplePhotoPaths:s.id==='lavagem-completa'&&completePhotosReady?completePhotoPaths:null;
+const detailedPhotoPaths=['1000220809.jpg','1000220810.jpg','1000220811.jpg','1000220812.jpg'].map(name=>'assets/'+name);
+const customGallery=s=>s.id==='lavagem-simples'&&simplePhotosReady?simplePhotoPaths:s.id==='lavagem-completa'&&completePhotosReady?completePhotoPaths:s.id==='lavagem-detalhada'&&detailedPhotosReady?detailedPhotoPaths:null;
 const img=s=>customGallery(s)?.[0]||originalPhoto(s);
 const galleryPhotos=s=>customGallery(s)||[img(s),photos.car,photos.wash,photos.sport];
 function probePhotos(paths){return Promise.all(paths.map(src=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(true);i.onerror=()=>resolve(false);i.src=src;}))).then(results=>results.every(Boolean));}
@@ -292,5 +293,6 @@ document.addEventListener('submit',e=>{if(e.target.id!=='booking')return;e.preve
 window.addEventListener('hashchange',render);render();function activatePhotos(id){const page=location.hash.slice(1);document.body.classList.toggle('simple-photos-ready',simplePhotosReady);document.body.classList.toggle('complete-photos-ready',completePhotosReady);if(!page||page==='inicio'||page==='catalogo'||page==='servico/'+id){const oldGallery=galleryIndex;render();if(page==='servico/'+id&&oldGallery>0)document.querySelector('[data-gallery="'+oldGallery+'"]')?.click()}}
 probePhotos(simplePhotoPaths).then(ok=>{if(ok){simplePhotosReady=true;activatePhotos('lavagem-simples')}});
 probePhotos(completePhotoPaths).then(ok=>{if(ok){completePhotosReady=true;activatePhotos('lavagem-completa')}});
+probePhotos(detailedPhotoPaths).then(ok=>{if(ok){detailedPhotosReady=true;activatePhotos('lavagem-detalhada')}});
 </script>
 </body></html>
