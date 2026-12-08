@@ -247,8 +247,8 @@ const cats=[['Todos','grid'],['Lavagem','car'],['Proteção','shield'],['Higieni
 const simplePhotoPaths=['81e4f22d507b3575386f46807e703c3c.jpg','51c29fd95a956697e27fae65ea0ee02d.jpg','de64ec25a7510c248938e1961e9050c3.jpg','5e9432412a7fb1a798c214081b4dd790.jpg'].map(name=>'assets/'+name);
 const originalPhoto=s=>photos[s.photo]||photos.car;
 let simplePhotosReady=false,completePhotosReady=false,detailedPhotosReady=false,motoSimplePhotosReady=false,motoDetailedPhotosReady=false;
-const motoSimplePhotoPaths=['1000220826.jpg','1000220829.jpg'].map(name=>'assets/'+name);
-const motoDetailedPhotoPaths=['1000220841.jpg','1000220842.jpg'].map(name=>'assets/'+name);
+const motoSimplePhotoPaths=['601b94e3367fdeeec87b5ea1e72f7a89.jpg','738d056776a2549087b1b95e09bb1186.jpg'].map(name=>'assets/'+name);
+const motoDetailedPhotoPaths=['f709845043a0238aed35ff3b7d4dfab8.jpg','c4b3255bc3ed6cd6b3f144d0726b7fc5.jpg'].map(name=>'assets/'+name);
 const completePhotoPaths=['95f15aeba2379ea51941a0025adfcb84.jpg','d97a04f43d2dc9865635fcff153328b3.jpg','33bec14f9115e6ae3a400c6f6512533b.jpg','f54b057682bf1e8cd7b8643924d8f104.jpg'].map(name=>'assets/'+name);
 const detailedPhotoPaths=['c06d2c374aa5e66c76dd5db078abadeb.jpg','981043532df1ff098fca6b1c67d92227.jpg','f9e913e115de82dcd281ad572871c70e.jpg','f70df3edf5bf54522c721d42d28206b4.jpg'].map(name=>'assets/'+name);
 const customGallery=s=>s.id==='lavagem-simples'&&simplePhotosReady?simplePhotoPaths:s.id==='lavagem-completa'&&completePhotosReady?completePhotoPaths:s.id==='lavagem-detalhada'&&detailedPhotosReady?detailedPhotoPaths:s.id==='moto-lavagem-simples'&&motoSimplePhotosReady?motoSimplePhotoPaths:s.id==='moto-lavagem-detalhada'&&motoDetailedPhotosReady?motoDetailedPhotoPaths:null;
