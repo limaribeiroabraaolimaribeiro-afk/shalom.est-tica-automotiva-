@@ -227,6 +227,21 @@ body{background:linear-gradient(155deg,#fff 0%,#f5f9ff 38%,#fff 78%);font-family
 .video-error{position:absolute;top:50%;padding:12px;background:#101820d9;color:white;text-align:center;font-size:12px}
 .video-error[hidden]{display:none}
 @media(min-width:700px){.gallery-video img{height:85px}.detail-hero.video-active{min-height:470px}}
+
+.additional-section{margin:14px 0 8px}
+.extra-panel{padding:14px;margin:12px 0;border-radius:17px}
+.extra-panel h2{font-size:17px;margin:0 0 8px}
+.extra-intro,.base-note{font-size:12px;line-height:1.45;color:var(--muted);margin:8px 0}
+.extra-list{display:grid;gap:7px;margin:10px 0}
+.extra-option{display:grid;grid-template-columns:19px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 8px;border:1px solid #8ba3bf45;border-radius:12px;font-size:12px;line-height:1.35;cursor:pointer}
+.extra-option input[type=checkbox]{width:17px;height:17px;min-height:0;accent-color:#0066ed;margin:0;padding:0}
+.extra-option strong{color:#0066ed;font-size:11px;text-align:right;max-width:100px}
+.extra-option:has(input:checked){border-color:#0066ed;background:#0066ed0c}
+.buybar .buy-estimate{min-width:0;max-width:48%}
+.buybar .buy-estimate strong{font-size:clamp(12px,3.8vw,16px);line-height:1.25;overflow-wrap:anywhere}
+.extra-summary{font-size:12px;margin-top:8px;gap:8px}
+.extra-summary span:last-child{text-align:right}
+#summary-price{font-size:15px;max-width:50%;text-align:right}
 </style>
 </head><body>
 <div class="app" id="app">
@@ -243,15 +258,205 @@ const mapsUrl=()=> 'https://www.google.com/maps/search/?api=1&query='+encodeURIC
 const photos={wash:'https://images.unsplash.com/photo-1761312834150-4beefff097a7?auto=format&fit=crop&w=850&q=85',car:'https://images.unsplash.com/photo-1627727669629-06af2a397072?auto=format&fit=crop&w=850&q=85',detail:'https://images.unsplash.com/photo-1762933855598-273a51b47649?auto=format&fit=crop&w=850&q=85',sport:'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=850&q=85'};
 photos.moto='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#071323"/><stop offset="1" stop-color="#174477"/></linearGradient></defs><rect width="600" height="350" fill="url(#g)"/><g fill="none" stroke="#e2f2ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="167" cy="235" r="65"/><circle cx="433" cy="235" r="65"/><path d="M167 235l72-105h91l103 105M239 130l52 105h142M330 130l-18-46h-37M145 111h89M320 150l-45 36H210"/></g></svg>');
 const services=[
-{id:'lavagem-simples',name:'Lavagem Simples',category:'Lavagem',price:40,photo:'wash',desc:'Cuidado essencial para a manutenção do veículo.'},
-{id:'lavagem-completa',name:'Lavagem Completa',category:'Lavagem',price:60,photo:'detail',desc:'Limpeza e cuidado completo para renovar a aparência do seu carro.'},
-{id:'lavagem-detalhada',name:'Lavagem Detalhada',category:'Lavagem',price:90,photo:'wash',desc:'Atenção especial aos detalhes do veículo.'},
-{id:'higienizacao',name:'Higienização Interna',category:'Higienização',price:120,from:true,photo:'car',desc:'Cuidado com as superfícies internas do veículo.'},
-{id:'bancos',name:'Bancos com Extratora',category:'Higienização',price:100,photo:'car',desc:'Higienização dos bancos com extratora.'},
-{id:'polimento',name:'Polimento',category:'Polimento',price:250,photo:'sport',desc:'Cuidado especializado com a pintura do veículo.'},
-{id:'enceramento',name:'Enceramento e Proteção',category:'Proteção',price:60,photo:'sport',desc:'Cuidado e proteção da superfície do veículo.'},
-{id:'moto-lavagem-simples',name:'Lavagem Simples – Moto',category:'Motos',vehicle:'Moto',price:30,photo:'moto',desc:'Lavagem e acabamento essenciais para sua moto.',includes:['Lavagem completa','Limpeza das rodas','Secagem','Acabamento dos pneus']},
-{id:'moto-lavagem-detalhada',name:'Lavagem Detalhada – Moto',category:'Motos',vehicle:'Moto',price:70,from:true,photo:'moto',desc:'Cuidado detalhado das superfícies e componentes externos da moto.',includes:['Lavagem completa','Limpeza detalhada das rodas','Limpeza de partes plásticas','Limpeza e acabamento das partes externas','Secagem detalhada','Revitalização dos pneus']}
+  {
+    "id": "lavagem-simples",
+    "name": "Lavagem Simples",
+    "category": "Lavagem",
+    "vehicle": "Carro",
+    "price": 40,
+    "from": true,
+    "photo": "wash",
+    "desc": "Lavagem externa para a manutenção do veículo.",
+    "includes": [
+      "Lavagem externa",
+      "Limpeza básica das rodas",
+      "Secagem",
+      "Pretinho nos pneus"
+    ]
+  },
+  {
+    "id": "lavagem-completa",
+    "name": "Lavagem Completa",
+    "category": "Lavagem",
+    "vehicle": "Carro",
+    "price": 60,
+    "from": true,
+    "photo": "detail",
+    "desc": "Lavagem externa detalhada e limpeza interna do veículo.",
+    "includes": [
+      "Lavagem externa detalhada",
+      "Limpeza das rodas",
+      "Limpeza externa dos pneus",
+      "Limpeza interna",
+      "Aspiração",
+      "Limpeza de painel e partes plásticas",
+      "Pretinho nos pneus"
+    ]
+  },
+  {
+    "id": "lavagem-detalhada",
+    "name": "Lavagem Detalhada / Preparação para Venda",
+    "category": "Lavagem",
+    "vehicle": "Carro",
+    "price": 110,
+    "from": true,
+    "photo": "wash",
+    "desc": "Limpeza detalhada e acabamento geral para apresentação do veículo.",
+    "includes": [
+      "Lavagem externa detalhada",
+      "Limpeza completa das rodas",
+      "Limpeza de caixas de roda",
+      "Aspiração completa",
+      "Limpeza de painel e plásticos",
+      "Limpeza dos vidros",
+      "Revitalização dos pneus",
+      "Acabamento geral para apresentação do veículo"
+    ]
+  },
+  {
+    "id": "higienizacao",
+    "name": "Higienização Interna Completa",
+    "category": "Higienização",
+    "vehicle": "Carro",
+    "price": 200,
+    "from": true,
+    "additional": true,
+    "photo": "car",
+    "desc": "Higienização interna completa do veículo.",
+    "includes": [
+      "Higienização interna completa"
+    ]
+  },
+  {
+    "id": "bancos",
+    "name": "Higienização de Bancos (Extratora)",
+    "category": "Higienização",
+    "vehicle": "Carro",
+    "price": 120,
+    "from": true,
+    "additional": true,
+    "photo": "car",
+    "desc": "Higienização dos bancos com extratora.",
+    "includes": [
+      "Higienização de bancos com extratora"
+    ]
+  },
+  {
+    "id": "polimento",
+    "name": "Polimento Comercial (1 etapa)",
+    "category": "Polimento",
+    "vehicle": "Carro",
+    "price": 280,
+    "from": true,
+    "additional": true,
+    "photo": "sport",
+    "desc": "Polimento comercial realizado em uma etapa.",
+    "includes": [
+      "Polimento comercial em 1 etapa"
+    ]
+  },
+  {
+    "id": "enceramento",
+    "name": "Enceramento / Proteção SiO2",
+    "category": "Proteção",
+    "vehicle": "Carro",
+    "price": 70,
+    "from": true,
+    "additional": true,
+    "photo": "sport",
+    "desc": "Enceramento e proteção SiO2.",
+    "includes": [
+      "Enceramento / proteção SiO2"
+    ]
+  },
+  {
+    "id": "moto-lavagem-simples",
+    "name": "Lavagem Simples – Moto",
+    "category": "Motos",
+    "vehicle": "Moto",
+    "price": 30,
+    "photo": "moto",
+    "desc": "Lavagem e acabamento essenciais para sua moto.",
+    "includes": [
+      "Lavagem completa",
+      "Limpeza das rodas",
+      "Secagem",
+      "Acabamento dos pneus"
+    ]
+  },
+  {
+    "id": "moto-lavagem-detalhada",
+    "name": "Lavagem Detalhada – Moto",
+    "category": "Motos",
+    "vehicle": "Moto",
+    "price": 70,
+    "from": true,
+    "photo": "moto",
+    "desc": "Cuidado detalhado das superfícies e componentes externos da moto.",
+    "includes": [
+      "Lavagem completa",
+      "Limpeza detalhada das rodas",
+      "Limpeza de partes plásticas",
+      "Limpeza e acabamento das partes externas",
+      "Secagem detalhada",
+      "Revitalização dos pneus"
+    ]
+  },
+  {
+    "id": "farol",
+    "name": "Revitalização de Farol (Polímero)",
+    "category": "Proteção",
+    "vehicle": "Carro",
+    "price": 150,
+    "from": true,
+    "additional": true,
+    "photo": "car",
+    "desc": "Revitalização de farol com polímero.",
+    "includes": [
+      "Revitalização de farol com polímero"
+    ]
+  },
+  {
+    "id": "rodas",
+    "name": "Limpeza Detalhada de Rodas",
+    "category": "Lavagem",
+    "vehicle": "Carro",
+    "price": 40,
+    "from": true,
+    "additional": true,
+    "photo": "wash",
+    "desc": "Limpeza detalhada das rodas do veículo.",
+    "includes": [
+      "Limpeza detalhada de rodas"
+    ]
+  },
+  {
+    "id": "pelos",
+    "name": "Remoção de Pelos de Animais",
+    "category": "Higienização",
+    "vehicle": "Carro",
+    "price": 40,
+    "from": true,
+    "additional": true,
+    "photo": "car",
+    "desc": "Remoção de pelos de animais.",
+    "includes": [
+      "Remoção de pelos de animais"
+    ]
+  },
+  {
+    "id": "sujeira-pesada",
+    "name": "Sujeira Pesada",
+    "category": "Lavagem",
+    "vehicle": "Carro",
+    "price": null,
+    "additional": true,
+    "photo": "wash",
+    "desc": "Atendimento para sujeira pesada com valor avaliado pela equipe.",
+    "includes": [
+      "Avaliação de sujeira pesada"
+    ]
+  }
 ];
 const paths={home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',calendar:'M4 5h16v16H4z M8 3v4m8-4v4M4 10h16',chat:'M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-4.7A9 9 0 1 1 21 11.5z M8 8l2 3-1 1q2 3 5 3l1-1 2 1',pin:'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z M12 10m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',arrow:'M4 12h15m-6-6 6 6-6 6',back:'m15 5-7 7 7 7',drop:'M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13z',shield:'M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6z M8 12l3 3 5-6',spark:'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z',spray:'M9 8h7l3 5v8H7v-8z M10 8V4h8m-1 0v3M5 4H2m3 3-2 2',car:'M3 11l3-7h12l3 7v8h-3v-3H6v3H3z M3 11h18M6 13h2m8 0h2',search:'M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14z m5 12 6 6',clock:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20z M12 6v6l4 2',check:'m4 12 5 5L20 6',share:'M12 15V3m-4 4 4-4 4 4M5 12v9h14v-9'};
 paths.polish='M4 10v4c0 2 4 4 8 4s8-2 8-4v-4M4 10c0 2 4 4 8 4s8-2 8-4M7 8c0-2 2-3 5-3s5 1 5 3-2 3-5 3-5-1-5-3zM2 15v3c0 2 5 4 10 4s10-2 10-4v-3l-2-1M2 15l2-1';
@@ -260,8 +465,8 @@ const icon=n=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d=
 const main=document.querySelector('#main'), nav=document.querySelector('#nav');
 document.querySelector('#contact-icon').innerHTML=icon('chat');
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const price=s=>(s.from?'A partir de ':'')+money(s.price);
-const cats=[['Todos','grid'],['Lavagem','car'],['Proteção','shield'],['Higienização','spray'],['Polimento','polish'],['Motos','moto']];
+const price=s=>s.price===null?'Sob avaliação':(s.from?'A partir de ':'')+money(s.price);
+const cats=[['Todos','grid'],['Lavagem','car'],['Proteção','shield'],['Higienização','spray'],['Polimento','polish'],['Motos','moto'],['Adicionais','spark']];
 const simplePhotoPaths=['81e4f22d507b3575386f46807e703c3c.jpg','51c29fd95a956697e27fae65ea0ee02d.jpg','de64ec25a7510c248938e1961e9050c3.jpg','5e9432412a7fb1a798c214081b4dd790.jpg'].map(name=>'assets/'+name);
 const originalPhoto=s=>photos[s.photo]||photos.car;
 let simplePhotosReady=false,completePhotosReady=false,detailedPhotosReady=false,motoSimplePhotosReady=false,motoDetailedPhotosReady=false;
@@ -276,16 +481,23 @@ const galleryPhotos=s=>customGallery(s)||(s.vehicle==='Moto'?[img(s)]:[img(s),ph
 function probePhotos(paths){return Promise.all(paths.map(src=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(true);i.onerror=()=>resolve(false);i.src=src;}))).then(results=>results.every(Boolean));}
 
 const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350"><defs><linearGradient id="g"><stop stop-color="#dbeaff"/><stop offset="1" stop-color="#adc7e9"/></linearGradient></defs><rect width="600" height="350" fill="url(#g)"/><g fill="#173454" stroke="#f7fbff" stroke-width="5"><path d="M70 202l45-18 70-81h235l63 79 47 20v58H70z"/><circle cx="170" cy="257" r="40"/><circle cx="437" cy="257" r="40"/></g></svg>');
-let filter='Todos',query='',selected='lavagem-completa',galleryIndex=0;
+let filter='Todos',query='',selected='lavagem-completa',galleryIndex=0;const chosenExtras=new Map();
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const find=id=>services.find(s=>s.id===id)||services[1];
-function categories(homeOnly=false){return '<div class="categories" aria-label="Categorias">'+cats.filter(([c])=>!homeOnly||c!=='Motos').map(([c,i])=>'<button class="category glass '+(filter===c?'active':'')+'" data-cat="'+c+'" aria-pressed="'+(filter===c)+'">'+icon(i)+(c==='Todos'?'Todos<br>serviços':c)+'</button>').join('')+'</div>'}
+function categories(homeOnly=false){return '<div class="categories" aria-label="Categorias">'+cats.filter(([c])=>!homeOnly||!['Motos','Adicionais'].includes(c)).map(([c,i])=>'<button class="category glass '+(filter===c?'active':'')+'" data-cat="'+c+'" aria-pressed="'+(filter===c)+'">'+icon(i)+(c==='Todos'?'Todos<br>serviços':c)+'</button>').join('')+'</div>'}
 function serviceCards(list,rail=false){return '<div class="cards '+(rail?'rail':'')+'">'+list.map(s=>'<button class="service glass" data-detail="'+s.id+'"><img loading="lazy" src="'+img(s)+'" alt=""><div class="service-body"><h3>'+s.name+'</h3><small>'+s.category+'</small><strong class="price">'+price(s)+'</strong></div></button>').join('')+'</div>'}
-function home(){const h=new Date().getHours(), greeting=h<12?'Bom dia,':h<18?'Boa tarde,':'Boa noite,';return '<section class="hero"><div class="hero-copy"><div class="eyebrow">'+greeting+'</div><h1>Agende o cuidado<br>do <span class="blue">seu carro.</span></h1><p>Estética automotiva para carros e motos.</p></div></section><section class="quick glass"><div class="quick-items"><button class="quick-row" data-go="contato">'+icon('pin')+'<span><small>Unidade Shalom</small><strong>'+CONFIG.cidade+'</strong></span></button><button class="quick-row" data-go="agenda">'+icon('calendar')+'<span><small>Atendimento com hora marcada</small><strong>Escolha data e horário</strong></span></button></div><button class="primary round" data-go="agenda" aria-label="Agendar">'+icon('arrow')+'</button></section>'+categories(true)+'<button class="banner" data-detail="lavagem-completa"><div class="eyebrow">DESTAQUE</div><h2>Lavagem<br><span>Completa</span></h2><p>Limpeza e cuidado com<br>cada detalhe do seu carro.</p><span class="round">'+icon('arrow')+'</span></button><div class="section-head"><h2>Serviços em Destaque</h2><button class="textbtn" data-go="catalogo">Ver todos →</button></div>'+serviceCards([services[0],services[1],services[5]],true)+'<section class="moto-section"><div class="section-head"><h2>Serviços para motos</h2><button class="textbtn" data-cat="Motos">Ver motos →</button></div>'+serviceCards(services.filter(s=>s.vehicle==='Moto'))+'</section>'}
+function home(){const h=new Date().getHours(), greeting=h<12?'Bom dia,':h<18?'Boa tarde,':'Boa noite,';return '<section class="hero"><div class="hero-copy"><div class="eyebrow">'+greeting+'</div><h1>Agende o cuidado<br>do <span class="blue">seu carro.</span></h1><p>Estética automotiva para carros e motos.</p></div></section><section class="quick glass"><div class="quick-items"><button class="quick-row" data-go="contato">'+icon('pin')+'<span><small>Unidade Shalom</small><strong>'+CONFIG.cidade+'</strong></span></button><button class="quick-row" data-go="agenda">'+icon('calendar')+'<span><small>Atendimento com hora marcada</small><strong>Escolha data e horário</strong></span></button></div><button class="primary round" data-go="agenda" aria-label="Agendar">'+icon('arrow')+'</button></section>'+categories(true)+'<button class="banner" data-detail="lavagem-completa"><div class="eyebrow">DESTAQUE</div><h2>Lavagem<br><span>Completa</span></h2><p>Limpeza e cuidado com<br>cada detalhe do seu carro.</p><span class="round">'+icon('arrow')+'</span></button><div class="section-head"><h2>Serviços em Destaque</h2><button class="textbtn" data-go="catalogo">Ver todos →</button></div>'+serviceCards([services[0],services[1],services[5]],true)+'<section class="moto-section"><div class="section-head"><h2>Serviços para motos</h2><button class="textbtn" data-cat="Motos">Ver motos →</button></div>'+serviceCards(services.filter(s=>s.vehicle==='Moto'))+'</section><section class="additional-section"><div class="section-head"><h2>Serviços adicionais</h2><button class="textbtn" data-cat="Adicionais">Ver todos →</button></div>'+serviceCards(services.filter(s=>s.additional),true)+'</section>'}
 function catalog(){return '<div class="page-title"><h1>Catálogo</h1><p class="muted">Encontre o cuidado ideal para seu veículo.</p></div><div class="search glass">'+icon('search')+'<label class="sr-only" for="search">Buscar serviços</label><input id="search" placeholder="Buscar serviços..." autocomplete="off"></div>'+categories()+'<div id="results"></div>'}
-function searchResults(){const target=document.querySelector('#results');if(!target)return;const q=query.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const list=services.filter(s=>(filter==='Todos'||s.category===filter)&&s.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q));target.innerHTML=list.length?serviceCards(list):'<div class="empty glass">Nenhum serviço encontrado.</div>';bindImages()}
-function detail(id){const s=find(id);const images=galleryPhotos(s),hasVideo=s.id==='moto-lavagem-detalhada';galleryIndex=0;return '<div class="detail-layout"><div><section class="detail-hero"><img id="detail-image" src="'+images[0]+'" alt="Imagem ilustrativa de '+s.name+'">'+(hasVideo?'<div id="demo-player" hidden></div>':'')+'<div class="detail-top"><button class="round" data-go="catalogo" aria-label="Voltar">'+icon('back')+'</button><button class="round" data-share="'+s.id+'" aria-label="Compartilhar serviço">'+icon('share')+'</button></div><div class="detail-title"><div class="eyebrow">'+s.category+'</div><h1>'+s.name+'</h1><div class="price">'+price(s)+'</div><div class="detail-note">Estética automotiva · Shalom</div></div></section><div class="gallery" style="grid-template-columns:repeat('+Math.min(images.length+(hasVideo?1:0),5)+',minmax(0,1fr))" aria-label="Galeria do serviço">'+images.map((url,i)=>'<button class="'+(i===0?'active':'')+'" data-gallery="'+i+'" aria-pressed="'+(i===0)+'" aria-label="Imagem '+(i+1)+'"><img src="'+url+'" alt=""></button>').join('')+(hasVideo?'<button type="button" class="gallery-video" data-demo-video aria-label="Vídeo demonstrativo" aria-pressed="false"><img src="https://i.pinimg.com/736x/50/2e/e1/502ee1f142b434e66ecccc6b629a038d.jpg" alt=""><span class="gallery-video-play" aria-hidden="true">▶</span><span class="gallery-video-label">Vídeo</span></button>':'')+'</div>'+(hasVideo?'':('<small>'+(customGallery(s)?'Galeria do serviço':s.vehicle==='Moto'?'Ilustração provisória do serviço.':'Imagens ilustrativas.')+'</small>'))+'</div><div><div class="benefits"><div class="benefit glass">'+icon('spark')+'Cuidado especializado</div><div class="benefit glass">'+icon('car')+'Atenção ao veículo</div><div class="benefit glass">'+icon('calendar')+'Hora marcada</div></div><div class="info glass"><span class="seal">'+icon('shield')+'</span><div><strong>Cuidado profissional</strong><p>'+s.desc+'</p></div></div>'+(s.includes?'<section class="included glass"><h2>O que está incluso</h2><ul>'+s.includes.map(item=>'<li>'+icon('check')+'<span>'+item+'</span></li>').join('')+'</ul></section>':'')+'<div class="section-head"><h2>Detalhes do serviço</h2></div><div class="specs"><div class="spec glass">'+icon('grid')+'<small>Categoria</small><strong>'+s.category+'</strong></div><div class="spec glass">'+icon('clock')+'<small>Duração</small><strong>Consulte a equipe</strong></div><div class="spec glass">'+icon('car')+'<small>Veículo</small><strong>'+(s.vehicle||'Sob avaliação')+'</strong></div><div class="spec glass">'+icon('check')+'<small>Atendimento</small><strong>Com confirmação</strong></div><div class="spec glass">'+icon('pin')+'<small>Local</small><strong>Shalom</strong></div><div class="spec glass">'+icon('calendar')+'<small>Agenda</small><strong>Hora marcada</strong></div></div><div class="buybar glass"><div><small>'+(s.from?'A partir de':'Valor estimado')+'</small><strong>'+money(s.price)+'</strong></div><button class="primary" data-book="'+s.id+'">'+icon('calendar')+'Agendar agora '+icon('arrow')+'</button></div></div></div>'}
-function agenda(){return '<div class="page-title"><h1>Agendamento</h1><p class="muted">Solicite seu atendimento diretamente à Shalom.</p></div><form id="booking"><div class="agenda-layout"><div><section class="formcard glass"><h2>1. Serviço e veículo</h2><div class="field"><label for="service">Serviço</label><select id="service" required>'+services.map(s=>'<option value="'+s.id+'" '+(selected===s.id?'selected':'')+'>'+s.name+' — '+price(s)+'</option>').join('')+'</select></div><div class="field"><label for="model">Modelo do veículo</label><input id="model" placeholder="Ex.: Honda Civic ou CG 160" required maxlength="80"></div></section><section class="formcard glass"><h2>2. Data e horário desejados</h2><div class="fieldgrid"><div class="field"><label for="date">Data</label><input type="date" id="date" min="'+today()+'" required></div><div class="field"><label for="time">Horário</label><input type="time" id="time" required></div></div><div class="notice">Os horários não são reservas automáticas. A equipe confirmará a disponibilidade pelo WhatsApp.</div></section></div><div><section class="formcard glass"><h2>3. Seus dados</h2><div class="field"><label for="name">Nome</label><input id="name" autocomplete="name" required maxlength="80" placeholder="Seu nome"></div><div class="field"><label for="notes">Observações (opcional)</label><input id="notes" maxlength="240" placeholder="Algum cuidado específico?"></div><p class="muted">Os dados são usados apenas na mensagem que você decide enviar pelo WhatsApp.</p></section><section class="formcard glass"><h2>Resumo</h2><div class="summary-row"><span id="summary-name"></span><strong id="summary-price"></strong></div><p class="muted" style="margin:12px 0">O valor final será confirmado pela equipe.</p><div class="error" id="form-error" role="alert"></div><button type="submit" class="primary full">'+icon('chat')+'Solicitar pelo WhatsApp</button></section></div></div></form>'}
+function searchResults(){const target=document.querySelector('#results');if(!target)return;const q=query.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const list=services.filter(s=>(filter==='Todos'||s.category===filter||(filter==='Adicionais'&&s.additional))&&(s.name+' '+s.category+' '+s.vehicle).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q));target.innerHTML=list.length?serviceCards(list):'<div class="empty glass">Nenhum serviço encontrado.</div>';bindImages()}
+const baseNote=s=>s.vehicle==='Carro'?'Valores base para veículos hatch/sedã. SUVs, picapes e sujeira pesada sob consulta.':'Valores e disponibilidade confirmados pela equipe.';
+function eligibleExtras(s){return services.filter(a=>a.additional&&a.id!==s.id&&(s.vehicle==='Carro'||a.id==='rodas'||a.id==='sujeira-pesada')&&!(a.id==='rodas'&&['lavagem-detalhada','moto-lavagem-detalhada'].includes(s.id))).map(a=>s.vehicle==='Moto'?{...a,price:null,from:false}:a)}
+function extraIds(s){return [...(chosenExtras.get(s.id)||[])].filter(id=>eligibleExtras(s).some(a=>a.id===id))}
+function chosen(s){const ids=extraIds(s);return eligibleExtras(s).filter(a=>ids.includes(a.id))}
+function estimate(s){const a=chosen(s);return {total:(s.price??0)+a.reduce((v,x)=>v+(x.price??0),0),quote:s.price===null||a.some(x=>x.price===null),from:s.from||a.some(x=>x.from)}}
+function estimateLabel(s){const e=estimate(s);if(e.quote)return e.total?money(e.total)+' + sob avaliação':'Sob avaliação';return (e.from?'A partir de ':'')+money(e.total)}
+function extrasMarkup(s){const a=eligibleExtras(s);if(!a.length)return '';const ids=extraIds(s);return '<p class="extra-intro">Selecione os serviços opcionais. Os valores são estimativas e dependem da confirmação da equipe.</p><div class="extra-list">'+a.map(x=>'<label class="extra-option"><input type="checkbox" data-extra="'+x.id+'" data-extra-service="'+s.id+'" '+(ids.includes(x.id)?'checked':'')+'><span>'+x.name+'</span><strong>'+price(x)+'</strong></label>').join('')+'</div>'+(s.vehicle==='Moto'?'<p class="extra-intro">Serviços adicionais para motos sob consulta.</p>':'<p class="extra-intro">Combo higienização + lavagem + farol com desconto: consulte a equipe.</p>')}
+function detail(id){const s=find(id);const images=galleryPhotos(s),hasVideo=s.id==='moto-lavagem-detalhada';galleryIndex=0;return '<div class="detail-layout"><div><section class="detail-hero"><img id="detail-image" src="'+images[0]+'" alt="Imagem ilustrativa de '+s.name+'">'+(hasVideo?'<div id="demo-player" hidden></div>':'')+'<div class="detail-top"><button class="round" data-go="catalogo" aria-label="Voltar">'+icon('back')+'</button><button class="round" data-share="'+s.id+'" aria-label="Compartilhar serviço">'+icon('share')+'</button></div><div class="detail-title"><div class="eyebrow">'+s.category+'</div><h1>'+s.name+'</h1><div class="price">'+price(s)+'</div><div class="detail-note">Estética automotiva · Shalom</div></div></section><div class="gallery" style="grid-template-columns:repeat('+Math.min(images.length+(hasVideo?1:0),5)+',minmax(0,1fr))" aria-label="Galeria do serviço">'+images.map((url,i)=>'<button class="'+(i===0?'active':'')+'" data-gallery="'+i+'" aria-pressed="'+(i===0)+'" aria-label="Imagem '+(i+1)+'"><img src="'+url+'" alt=""></button>').join('')+(hasVideo?'<button type="button" class="gallery-video" data-demo-video aria-label="Vídeo demonstrativo" aria-pressed="false"><img src="https://i.pinimg.com/736x/50/2e/e1/502ee1f142b434e66ecccc6b629a038d.jpg" alt=""><span class="gallery-video-play" aria-hidden="true">▶</span><span class="gallery-video-label">Vídeo</span></button>':'')+'</div>'+(hasVideo?'':('<small>'+(customGallery(s)?'Galeria do serviço':s.vehicle==='Moto'?'Ilustração provisória do serviço.':'Imagens ilustrativas.')+'</small>'))+'</div><div><div class="benefits"><div class="benefit glass">'+icon('spark')+'Cuidado especializado</div><div class="benefit glass">'+icon('car')+'Atenção ao veículo</div><div class="benefit glass">'+icon('calendar')+'Hora marcada</div></div><div class="info glass"><span class="seal">'+icon('shield')+'</span><div><strong>Cuidado profissional</strong><p>'+s.desc+'</p></div></div>'+(s.includes?'<section class="included glass"><h2>O que está incluso</h2><ul>'+s.includes.map(item=>'<li>'+icon('check')+'<span>'+item+'</span></li>').join('')+'</ul></section>':'')+'<section class="extra-panel glass"><h2>Serviços adicionais</h2>'+extrasMarkup(s)+'</section><p class="base-note">'+baseNote(s)+'</p><div class="section-head"><h2>Detalhes do serviço</h2></div><div class="specs"><div class="spec glass">'+icon('grid')+'<small>Categoria</small><strong>'+s.category+'</strong></div><div class="spec glass">'+icon('clock')+'<small>Duração</small><strong>Consulte a equipe</strong></div><div class="spec glass">'+icon('car')+'<small>Veículo</small><strong>'+(s.vehicle||'Sob avaliação')+'</strong></div><div class="spec glass">'+icon('check')+'<small>Atendimento</small><strong>Com confirmação</strong></div><div class="spec glass">'+icon('pin')+'<small>Local</small><strong>Shalom</strong></div><div class="spec glass">'+icon('calendar')+'<small>Agenda</small><strong>Hora marcada</strong></div></div><div class="buybar glass"><div class="buy-estimate"><small id="detail-total-label">Valor estimado</small><strong id="detail-total">'+estimateLabel(s)+'</strong></div><button class="primary" data-book="'+s.id+'">'+icon('calendar')+'Agendar agora '+icon('arrow')+'</button></div></div></div>'}
+function agenda(){return '<div class="page-title"><h1>Agendamento</h1><p class="muted">Solicite seu atendimento diretamente à Shalom.</p></div><form id="booking"><div class="agenda-layout"><div><section class="formcard glass"><h2>1. Serviço e veículo</h2><div class="field"><label for="service">Serviço</label><select id="service" required>'+services.map(s=>'<option value="'+s.id+'" '+(selected===s.id?'selected':'')+'>'+s.name+' — '+price(s)+'</option>').join('')+'</select></div><div class="field"><label for="model">Modelo do veículo</label><input id="model" placeholder="Ex.: Honda Civic ou CG 160" required maxlength="80"></div></section><section class="formcard glass"><h2>2. Serviços adicionais</h2><div id="agenda-extras">'+extrasMarkup(find(selected))+'</div></section><section class="formcard glass"><h2>3. Data e horário desejados</h2><div class="fieldgrid"><div class="field"><label for="date">Data</label><input type="date" id="date" min="'+today()+'" required></div><div class="field"><label for="time">Horário</label><input type="time" id="time" required></div></div><div class="notice">Os horários não são reservas automáticas. A equipe confirmará a disponibilidade pelo WhatsApp.</div></section></div><div><section class="formcard glass"><h2>4. Seus dados</h2><div class="field"><label for="name">Nome</label><input id="name" autocomplete="name" required maxlength="80" placeholder="Seu nome"></div><div class="field"><label for="notes">Observações (opcional)</label><input id="notes" maxlength="240" placeholder="Algum cuidado específico?"></div><p class="muted">Os dados são usados apenas na mensagem que você decide enviar pelo WhatsApp.</p></section><section class="formcard glass"><h2>Resumo</h2><div class="summary-row"><span id="summary-name"></span><strong id="summary-price"></strong></div><div id="summary-extras"></div><p class="muted" style="margin:12px 0" id="summary-note">O valor final será confirmado pela equipe.</p><div class="error" id="form-error" role="alert"></div><button type="submit" class="primary full">'+icon('chat')+'Solicitar pelo WhatsApp</button></section></div></div></form>'}
 function contact(){return '<div class="page-title"><h1>Fale com a Shalom</h1></div><div class="contact-card glass"><div class="contact-address">'+icon('pin')+'<div><strong>'+CONFIG.cidade+'</strong><p>'+CONFIG.endereco+'</p></div></div><a class="primary full" href="'+mapsUrl()+'" target="_blank" rel="noopener noreferrer">'+icon('pin')+'Ver localização no Google Maps</a><p>Consulte serviços, valores e disponibilidade de atendimento diretamente com a equipe.</p><a class="primary full" href="https://wa.me/'+CONFIG.whatsapp+'" target="_blank" rel="noopener noreferrer">'+icon('chat')+'Abrir WhatsApp</a></div>'}
 function bindImages(){document.querySelectorAll('img:not(.shalom-logo)').forEach(el=>{el.onerror=()=>{el.onerror=null;el.src=fallback};if(el.complete&&!el.naturalWidth)el.src=fallback})}
 function go(page,id){const route=page==='servico'?'servico/'+id:page;if(location.hash.slice(1)===route)render();else location.hash=route}
@@ -332,11 +544,12 @@ function toggleDemoVideo(button){
  const external='https://v1.pinimg.com/videos/iht/expMp4/6f/76/19/6f7619a1c9518be0809def80e0794c5a_720w.mp4',local='assets/shalom-moto-demonstracao.mp4';fetch(local,{method:'HEAD',cache:'no-store'}).then(r=>r.ok&&/^video\//i.test(r.headers.get('content-type')||'')?local:external).catch(()=>external).then(src=>{if(!video.isConnected)return;video.src=src;video.load();video.play().catch(()=>{})});
 }
 
-function updateSummary(){const select=document.querySelector('#service');if(!select)return;selected=select.value;const s=find(selected);document.querySelector('#summary-name').textContent=s.name;document.querySelector('#summary-price').textContent=price(s)}
+function updateSummary(){const select=document.querySelector('#service');if(!select)return;const changed=selected!==select.value;selected=select.value;const s=find(selected);if(changed)document.querySelector('#agenda-extras').innerHTML=extrasMarkup(s);document.querySelector('#summary-name').textContent=s.name;document.querySelector('#summary-price').textContent=estimateLabel(s);document.querySelector('#summary-extras').innerHTML=chosen(s).map(a=>'<div class="summary-row extra-summary"><span>'+a.name+'</span><span>'+price(a)+'</span></div>').join('');document.querySelector('#summary-note').textContent=baseNote(s)+' O valor final será confirmado pela equipe.'}
+function updateDetailTotal(s){const el=document.querySelector('#detail-total');if(el)el.textContent=estimateLabel(s)}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-demo-video')){toggleDemoVideo(b);return}if(b.dataset.go){if(b.dataset.go==='catalogo'){filter='Todos';query=''}go(b.dataset.go)}else if(b.dataset.detail){go('servico',b.dataset.detail)}else if(b.dataset.cat){filter=b.dataset.cat;query='';if(location.hash==='#catalogo'){main.innerHTML=catalog();searchResults()}else go('catalogo')}else if(b.dataset.book){selected=b.dataset.book;go('agenda')}else if(b.dataset.gallery!==undefined){closeDemoVideo();galleryIndex=Number(b.dataset.gallery);const s=find(selected);document.querySelector('#detail-image').src=galleryPhotos(s)[galleryIndex];document.querySelectorAll('[data-gallery]').forEach(el=>{const a=el===b;el.classList.toggle('active',a);el.setAttribute('aria-pressed',String(a))});bindImages();prepareSharePhoto()}else if(b.dataset.share){await shareService(find(b.dataset.share))}});
 document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;searchResults()}});
-document.addEventListener('change',e=>{if(e.target.id==='service')updateSummary()});
-document.addEventListener('submit',e=>{if(e.target.id!=='booking')return;e.preventDefault();const val=id=>document.querySelector('#'+id).value.trim();const error=document.querySelector('#form-error');const date=val('date'),time=val('time'),name=val('name'),model=val('model');const requested=new Date(date+'T'+time);if(!name||!model||!date||!time||!Number.isFinite(requested.getTime())||requested<=new Date()){error.textContent='Preencha os dados e escolha uma data e horário futuros.';return}error.textContent='';const s=find(val('service'));const message=['Olá, Shalom! Gostaria de solicitar um agendamento.','','Nome: '+name,'Veículo: '+model,'Serviço: '+s.name,'Valor estimado: '+price(s),'Data desejada: '+date.split('-').reverse().join('/'),'Horário desejado: '+time,val('notes')?'Observações: '+val('notes'):'','','Podem confirmar a disponibilidade?'].filter((x,i)=>x||i===1).join('\n');location.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(message)});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='service'){updateSummary();return}if(t.hasAttribute('data-extra')){const s=find(t.dataset.extraService);const ids=new Set(extraIds(s));if(t.checked)ids.add(t.dataset.extra);else ids.delete(t.dataset.extra);chosenExtras.set(s.id,[...ids]);updateDetailTotal(s);updateSummary()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='booking')return;e.preventDefault();const val=id=>document.querySelector('#'+id).value.trim();const error=document.querySelector('#form-error');const date=val('date'),time=val('time'),name=val('name'),model=val('model');const requested=new Date(date+'T'+time);if(!name||!model||!date||!time||!Number.isFinite(requested.getTime())||requested<=new Date()){error.textContent='Preencha os dados e escolha uma data e horário futuros.';return}error.textContent='';const s=find(val('service'));const message=['Olá, Shalom! Gostaria de solicitar um agendamento.','','Nome: '+name,'Veículo: '+model,'Serviço: '+s.name,'Valor base: '+price(s),...chosen(s).map(a=>'Adicional: '+a.name+' — '+price(a)),'Valor estimado total: '+estimateLabel(s),'Data desejada: '+date.split('-').reverse().join('/'),'Horário desejado: '+time,val('notes')?'Observações: '+val('notes'):'','','Podem confirmar a disponibilidade?'].filter((x,i)=>x||i===1).join('\n');location.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(message)});
 window.addEventListener('hashchange',render);render();function activatePhotos(id){const page=location.hash.slice(1);document.body.classList.toggle('simple-photos-ready',simplePhotosReady);document.body.classList.toggle('complete-photos-ready',completePhotosReady);if(!page||page==='inicio'||page==='catalogo'||page==='servico/'+id){const oldGallery=galleryIndex;render();if(page==='servico/'+id&&oldGallery>0)document.querySelector('[data-gallery="'+oldGallery+'"]')?.click()}}
 probePhotos(simplePhotoPaths).then(ok=>{if(ok){simplePhotosReady=true;activatePhotos('lavagem-simples')}});
 probePhotos(completePhotoPaths).then(ok=>{if(ok){completePhotosReady=true;activatePhotos('lavagem-completa')}});
