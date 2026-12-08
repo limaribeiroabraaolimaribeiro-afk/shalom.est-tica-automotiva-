@@ -232,7 +232,7 @@ const simplePhotoPaths=['81e4f22d507b3575386f46807e703c3c.jpg','51c29fd95a956697
 const originalPhoto=s=>photos[s.photo]||photos.car;
 let simplePhotosReady=false,completePhotosReady=false,detailedPhotosReady=false;
 const completePhotoPaths=['95f15aeba2379ea51941a0025adfcb84.jpg','d97a04f43d2dc9865635fcff153328b3.jpg','33bec14f9115e6ae3a400c6f6512533b.jpg','f54b057682bf1e8cd7b8643924d8f104.jpg'].map(name=>'assets/'+name);
-const detailedPhotoPaths=['1000220809.jpg','1000220810.jpg','1000220811.jpg','1000220812.jpg'].map(name=>'assets/'+name);
+const detailedPhotoPaths=['c06d2c374aa5e66c76dd5db078abadeb.jpg','981043532df1ff098fca6b1c67d92227.jpg','f9e913e115de82dcd281ad572871c70e.jpg','f70df3edf5bf54522c721d42d28206b4.jpg'].map(name=>'assets/'+name);
 const customGallery=s=>s.id==='lavagem-simples'&&simplePhotosReady?simplePhotoPaths:s.id==='lavagem-completa'&&completePhotosReady?completePhotoPaths:s.id==='lavagem-detalhada'&&detailedPhotosReady?detailedPhotoPaths:null;
 const img=s=>customGallery(s)?.[0]||originalPhoto(s);
 const galleryPhotos=s=>customGallery(s)||[img(s),photos.car,photos.wash,photos.sport];
