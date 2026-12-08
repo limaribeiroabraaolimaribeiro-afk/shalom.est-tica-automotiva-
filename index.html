@@ -221,7 +221,7 @@ document.querySelector('#contact-icon').innerHTML=icon('chat');
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const price=s=>(s.from?'A partir de ':'')+money(s.price);
 const cats=[['Todos','grid'],['Lavagem','car'],['Proteção','shield'],['Higienização','spray'],['Polimento','polish']];
-const simplePhotoPaths=['1000220756.jpg','1000220757.jpg','1000220758.jpg','1000220759.jpg'].map(name=>'assets/'+name);
+const simplePhotoPaths=['81e4f22d507b3575386f46807e703c3c.jpg','51c29fd95a956697e27fae65ea0ee02d.jpg','de64ec25a7510c248938e1961e9050c3.jpg','5e9432412a7fb1a798c214081b4dd790.jpg'].map(name=>'assets/'+name);
 const originalPhoto=s=>photos[s.photo]||photos.car;
 let simplePhotosReady=false;
 const img=s=>s.id==='lavagem-simples'&&simplePhotosReady?simplePhotoPaths[0]:originalPhoto(s);
@@ -246,7 +246,7 @@ function render(){let [page,id]=location.hash.slice(1).split('/');if(!['inicio',
 
 let shareCache={key:'',file:null,promise:null};
 function currentServicePhoto(s){const el=document.querySelector('#detail-image');return el&&el.getAttribute('src')?el.src:new URL(img(s),location.href).href}
-function shareMessage(s){return ['Shalom Estética Automotiva',s.name,price(s),s.desc,'Agende seu atendimento:',new URL('/#servico/'+s.id,location.origin).href].join('\n')}
+function shareMessage(s){return ['Shalom Estética Automotiva',s.name,price(s),s.desc,'Agende seu atendimento:',new URL('/#servico/'+s.id,'https://shalom-estetica-automotiva.pages.dev').href].join('\n')}
 function prepareSharePhoto(){
  const s=find(selected),src=currentServicePhoto(s),key=s.id+'|'+src;
  if(shareCache.key===key)return shareCache.promise;
