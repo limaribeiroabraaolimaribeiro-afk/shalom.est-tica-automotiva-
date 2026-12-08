@@ -284,6 +284,17 @@ body{background:linear-gradient(155deg,#fff 0%,#f5f9ff 38%,#fff 78%);font-family
 .contact-bottom .primary .icon{width:18px;height:18px}
 @media(min-width:700px){.contact-map-hero{height:380px}.contact-map-heading{padding:26px 26px 65px}.contact-location-card{margin:-38px 18px 0;padding:20px}.contact-channel{margin:22px 18px 0}}
 @media(max-width:340px){.contact-map-hero{height:280px}.contact-location-card{margin-left:3px;margin-right:3px;padding:11px}.contact-actions a{font-size:11px}.contact-channel-copy strong{font-size:14px}}
+
+/* Additional-service covers and readable mobile prices. */
+.home-page .additional-section .cards.rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-page .additional-section .cards.rail .service{min-width:0;min-height:150px;border-radius:17px}
+.home-page .additional-section .cards.rail .service-body{padding:10px;gap:9px;min-width:0}
+.home-page .additional-section .cards.rail .service-body h3{font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.home-page .additional-section .cards.rail .service-body .price{font-size:13px;line-height:1.3;color:#0067ed;white-space:normal;overflow-wrap:anywhere}
+.home-page .additional-section .cards.rail .service:before{height:100px}
+.home-page .additional-section .cards.rail .service:is([data-detail="higienizacao"],[data-detail="farol"],[data-detail="rodas"]):before{display:none}
+.home-page .additional-section .cards.rail .service:is([data-detail="higienizacao"],[data-detail="farol"],[data-detail="rodas"]) img{display:block;height:100px;object-fit:cover}
+@media(min-width:700px){.home-page .additional-section .cards.rail{grid-template-columns:repeat(4,minmax(0,1fr))}.home-page .additional-section .cards.rail .service:before,.home-page .additional-section .cards.rail .service:is([data-detail="higienizacao"],[data-detail="farol"],[data-detail="rodas"]) img{height:135px}.home-page .additional-section .cards.rail .service-body h3{font-size:16px}.home-page .additional-section .cards.rail .service-body .price{font-size:15px}}
 </style>
 </head><body>
 <div class="app" id="app">
@@ -520,8 +531,10 @@ const newMotoDetailedPhotoPaths=['8ba0a1b872f8adc8ab1e1f158cb05931.jpg','15b18f1
 const completePhotoPaths=['95f15aeba2379ea51941a0025adfcb84.jpg','d97a04f43d2dc9865635fcff153328b3.jpg','33bec14f9115e6ae3a400c6f6512533b.jpg','f54b057682bf1e8cd7b8643924d8f104.jpg'].map(name=>'assets/'+name);
 const detailedPhotoPaths=['c06d2c374aa5e66c76dd5db078abadeb.jpg','981043532df1ff098fca6b1c67d92227.jpg','f9e913e115de82dcd281ad572871c70e.jpg','f70df3edf5bf54522c721d42d28206b4.jpg'].map(name=>'assets/'+name);
 const customGallery=s=>s.id==='lavagem-simples'&&simplePhotosReady?simplePhotoPaths:s.id==='lavagem-completa'&&completePhotosReady?completePhotoPaths:s.id==='lavagem-detalhada'&&detailedPhotosReady?detailedPhotoPaths:s.id==='moto-lavagem-simples'&&motoSimplePhotosReady?motoSimplePhotoPaths:s.id==='moto-lavagem-detalhada'&&motoDetailedPhotosReady?motoDetailedPhotoPaths:null;
-const img=s=>customGallery(s)?.[0]||originalPhoto(s);
-const galleryPhotos=s=>customGallery(s)||(s.vehicle==='Moto'?[img(s)]:[img(s),photos.car,photos.wash,photos.sport]);
+const additionalPhotoPaths={higienizacao:['33bec14f9115e6ae3a400c6f6512533b.jpg','f54b057682bf1e8cd7b8643924d8f104.jpg'],farol:['f70df3edf5bf54522c721d42d28206b4.jpg'],rodas:['981043532df1ff098fca6b1c67d92227.jpg']};
+const extraGallery=s=>additionalPhotoPaths[s.id]?.map(name=>'assets/'+name);
+const img=s=>customGallery(s)?.[0]||extraGallery(s)?.[0]||originalPhoto(s);
+const galleryPhotos=s=>customGallery(s)||extraGallery(s)||(s.vehicle==='Moto'?[img(s)]:[img(s),photos.car,photos.wash,photos.sport]);
 function probePhotos(paths){return Promise.all(paths.map(src=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(true);i.onerror=()=>resolve(false);i.src=src;}))).then(results=>results.every(Boolean));}
 
 const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350"><defs><linearGradient id="g"><stop stop-color="#dbeaff"/><stop offset="1" stop-color="#adc7e9"/></linearGradient></defs><rect width="600" height="350" fill="url(#g)"/><g fill="#173454" stroke="#f7fbff" stroke-width="5"><path d="M70 202l45-18 70-81h235l63 79 47 20v58H70z"/><circle cx="170" cy="257" r="40"/><circle cx="437" cy="257" r="40"/></g></svg>');
