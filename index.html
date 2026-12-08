@@ -266,7 +266,8 @@ const simplePhotoPaths=['81e4f22d507b3575386f46807e703c3c.jpg','51c29fd95a956697
 const originalPhoto=s=>photos[s.photo]||photos.car;
 let simplePhotosReady=false,completePhotosReady=false,detailedPhotosReady=false,motoSimplePhotosReady=false,motoDetailedPhotosReady=false;
 const motoSimplePhotoPaths=["601b94e3367fdeeec87b5ea1e72f7a89.jpg","738d056776a2549087b1b95e09bb1186.jpg","f709845043a0238aed35ff3b7d4dfab8.jpg","c4b3255bc3ed6cd6b3f144d0726b7fc5.jpg"].map(name=>'assets/'+name);
-const motoDetailedPhotoPaths=["f709845043a0238aed35ff3b7d4dfab8.jpg","c4b3255bc3ed6cd6b3f144d0726b7fc5.jpg","601b94e3367fdeeec87b5ea1e72f7a89.jpg","738d056776a2549087b1b95e09bb1186.jpg"].map(name=>'assets/'+name);
+let motoDetailedPhotoPaths=["f709845043a0238aed35ff3b7d4dfab8.jpg","c4b3255bc3ed6cd6b3f144d0726b7fc5.jpg","601b94e3367fdeeec87b5ea1e72f7a89.jpg","738d056776a2549087b1b95e09bb1186.jpg"].map(name=>'assets/'+name);
+const newMotoDetailedPhotoPaths=['1000220855.jpg','1000220854.jpg','1000220856.jpg','1000220857.jpg'].map(name=>'assets/'+name);
 const completePhotoPaths=['95f15aeba2379ea51941a0025adfcb84.jpg','d97a04f43d2dc9865635fcff153328b3.jpg','33bec14f9115e6ae3a400c6f6512533b.jpg','f54b057682bf1e8cd7b8643924d8f104.jpg'].map(name=>'assets/'+name);
 const detailedPhotoPaths=['c06d2c374aa5e66c76dd5db078abadeb.jpg','981043532df1ff098fca6b1c67d92227.jpg','f9e913e115de82dcd281ad572871c70e.jpg','f70df3edf5bf54522c721d42d28206b4.jpg'].map(name=>'assets/'+name);
 const customGallery=s=>s.id==='lavagem-simples'&&simplePhotosReady?simplePhotoPaths:s.id==='lavagem-completa'&&completePhotosReady?completePhotoPaths:s.id==='lavagem-detalhada'&&detailedPhotosReady?detailedPhotoPaths:s.id==='moto-lavagem-simples'&&motoSimplePhotosReady?motoSimplePhotoPaths:s.id==='moto-lavagem-detalhada'&&motoDetailedPhotosReady?motoDetailedPhotoPaths:null;
@@ -341,6 +342,6 @@ probePhotos(simplePhotoPaths).then(ok=>{if(ok){simplePhotosReady=true;activatePh
 probePhotos(completePhotoPaths).then(ok=>{if(ok){completePhotosReady=true;activatePhotos('lavagem-completa')}});
 probePhotos(detailedPhotoPaths).then(ok=>{if(ok){detailedPhotosReady=true;activatePhotos('lavagem-detalhada')}});
 probePhotos(motoSimplePhotoPaths).then(ok=>{if(ok){motoSimplePhotosReady=true;activatePhotos('moto-lavagem-simples')}});
-probePhotos(motoDetailedPhotoPaths).then(ok=>{if(ok){motoDetailedPhotosReady=true;activatePhotos('moto-lavagem-detalhada')}});
+probePhotos(newMotoDetailedPhotoPaths).then(ok=>{if(ok){motoDetailedPhotoPaths=newMotoDetailedPhotoPaths;motoDetailedPhotosReady=true;activatePhotos('moto-lavagem-detalhada')}else{probePhotos(motoDetailedPhotoPaths).then(ok=>{if(ok){motoDetailedPhotosReady=true;activatePhotos('moto-lavagem-detalhada')}});}});
 </script>
 </body></html>
