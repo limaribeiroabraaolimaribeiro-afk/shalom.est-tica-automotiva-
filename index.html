@@ -195,7 +195,7 @@ body{background:linear-gradient(155deg,#fff 0%,#f5f9ff 38%,#fff 78%);font-family
 
 .home-page.complete-photos-ready .cards.rail .service[data-detail="lavagem-completa"]:before{display:none}
 .home-page.complete-photos-ready .cards.rail .service[data-detail="lavagem-completa"] img{display:block;height:65px;object-fit:cover;object-position:center 45%}
-.home-page.complete-photos-ready .banner:before{background-image:url('assets/1000220775.jpg');background-size:cover;background-position:center}
+.home-page.complete-photos-ready .banner:before{background-image:url('assets/95f15aeba2379ea51941a0025adfcb84.jpg');background-size:cover;background-position:center}
 @media(min-width:480px){.home-page.complete-photos-ready .cards.rail .service[data-detail="lavagem-completa"] img{height:92px}}
 </style>
 </head><body>
@@ -231,7 +231,7 @@ const cats=[['Todos','grid'],['Lavagem','car'],['Proteção','shield'],['Higieni
 const simplePhotoPaths=['81e4f22d507b3575386f46807e703c3c.jpg','51c29fd95a956697e27fae65ea0ee02d.jpg','de64ec25a7510c248938e1961e9050c3.jpg','5e9432412a7fb1a798c214081b4dd790.jpg'].map(name=>'assets/'+name);
 const originalPhoto=s=>photos[s.photo]||photos.car;
 let simplePhotosReady=false,completePhotosReady=false;
-const completePhotoPaths=['1000220775.jpg','1000220776.jpg','1000220777.jpg','1000220778.jpg'].map(name=>'assets/'+name);
+const completePhotoPaths=['95f15aeba2379ea51941a0025adfcb84.jpg','d97a04f43d2dc9865635fcff153328b3.jpg','33bec14f9115e6ae3a400c6f6512533b.jpg','f54b057682bf1e8cd7b8643924d8f104.jpg'].map(name=>'assets/'+name);
 const customGallery=s=>s.id==='lavagem-simples'&&simplePhotosReady?simplePhotoPaths:s.id==='lavagem-completa'&&completePhotosReady?completePhotoPaths:null;
 const img=s=>customGallery(s)?.[0]||originalPhoto(s);
 const galleryPhotos=s=>customGallery(s)||[img(s),photos.car,photos.wash,photos.sport];
